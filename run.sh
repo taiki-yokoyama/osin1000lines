@@ -18,4 +18,6 @@ $CC $CFLAGS -Wl,-Tkernel.ld -Wl,-Map=kernel.map -o kernel.elf \
 QEMU=qemu-system-riscv32
 
 # QEMUを起動
-$QEMU -machine virt -bios default -kernel kernel.elf -nographic -serial mon:stdio --no-reboot
+$QEMU -machine virt -bios default -kernel kernel.elf -nographic -serial mon:stdio --no-reboot \
+    -drive id=drive0,file=lorem.txt,format=raw,if=none \
+    -device virtio-blk-device,drive=drive0,bus=virtio-mmio-bus.0
